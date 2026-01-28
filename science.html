@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Science Quiz</title>
+    <style>
+        body {
+            background: #0f172a;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #e5e7eb;
+            margin: 0;
+        }
+
+        .quiz {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+            color: #38bdf8;
+        }
+
+        p {
+            font-size: 1.1em;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 1em;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        #feedback {
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="quiz">
+        <h2 id="topic">Topic</h2>
+        <p id="question">Question will appear here</p>
+
+        <input type="text" id="answer" placeholder="Your answer">
+        <button id="submit">Submit</button>
+        <button id="next">Next Question</button>
+
+        <p id="feedback"></p>
+        <a href="Studs.html">Back to Maths Section</a>
+    </div>
+
+    <div class="revision">
+        <a href="https://senecalearning.com/en-GB/revision-notes/ks3/science" target="_blank">
+            <button>📖 Revise Science Topics</button>
+        </a>
+        <a href="https://www.youtube.com/watch?v=ufwbmlhLPrM" target="_blank">
+            <button>📖 How to Ace Chemistry</button>
+        </a>
+    </div>
+</div>
+
+    <script>
+        const questions = [
+            { topic: "Biology - Cells", question: "What is the basic unit of life?", answer: "cell" },
+            { topic: "Biology - Plants", question: "Which part of the plant makes food?", answer: "leaves" },
+            { topic: "Biology - Human Body", question: "Which organ pumps blood around the body?", answer: "heart" },
+            { topic: "Chemistry - States of Matter", question: "What are the three common states of matter?", answer: "solid,liquid,gas" },
+            { topic: "Chemistry - Elements", question: "What is the chemical symbol for water?", answer: "h2o" },
+            { topic: "Chemistry - Reactions", question: "What gas is given off when acids react with metals?", answer: "hydrogen" },
+            { topic: "Physics - Forces", question: "What force pulls objects towards the Earth?", answer: "gravity" },
+            { topic: "Physics - Energy", question: "Energy stored in a stretched spring is called?", answer: "elastic potential energy" },
+            { topic: "Physics - Electricity", question: "What device measures electric current?", answer: "ammeter" },
+            { topic: "Physics - Light", question: "What is the process when light bends passing through glass?", answer: "refraction" },
+            { topic: "Physics - Waves", question: "What type of wave is a sound wave?", answer: "longitudinal" },
+            { topic: "Physics - Waves", question: "What type of wave is light?", answer: "transverse" },
+            { topic: "Physics - Waves", question: "The distance between two crests of a wave is called?", answer: "wavelength" }
+        ];
+
+        let currentQuestion = 0;
+
+        const topicEl = document.getElementById("topic");
+        const questionEl = document.getElementById("question");
+        const answerEl = document.getElementById("answer");
+        const feedbackEl = document.getElementById("feedback");
+        const submitBtn = document.getElementById("submit");
+        const nextBtn = document.getElementById("next");
+
+        function loadQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= questions.length) currentQuestion = 0; // loop back to first question
+            topicEl.textContent = questions[currentQuestion].topic;
+            questionEl.textContent = questions[currentQuestion].question;
+            answerEl.value = "";
+            feedbackEl.textContent = "";
+        }
+
+        function checkAnswer() {
+            const userAnswer = answerEl.value.replace(/\s/g, "").toLowerCase();
+            const correctAnswer = questions[currentQuestion].answer.replace(/\s/g, "").toLowerCase();
+            feedbackEl.textContent = userAnswer === correctAnswer ? "✅ Correct!" : "❌ Incorrect";
+        }
+
+        submitBtn.addEventListener("click", checkAnswer);
+        nextBtn.addEventListener("click", loadQuestion);
+
+        loadQuestion(); // Load first question on page load
+    </script>
+
+
+</html>

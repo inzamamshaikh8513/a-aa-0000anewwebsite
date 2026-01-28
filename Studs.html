@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revision KS3 Maths and Science</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpg">
+<style>
+   body {
+    background-image: url("studies.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+    margin: 0;}
+    h1{ font-family:sans-serif; color: rgb(23, 150, 108);}
+div{background-color: aqua;}
+.quiz {
+      background: #1e8575;
+      padding: 20px;
+      border-radius: 12px;
+      width: 350px;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: none;
+    }
+</style>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+<body>
+    <br>
+    <br><br><br><br><br><br><br><br>
+   <center>
+    <h1>Revision KS3 Maths</h1>
+<a href="https://mmerevise.co.uk/ks3-revision/ks3-maths/">KS3 Maths Revision before doing quiz</a><br>
+<div class="quiz">
+    <h2 id="topic">Topic</h2>
+    <p id="question">Question will appear here</p>
+
+    <input type="text" id="answer" placeholder="Your answer">
+
+    <button id="submit">Submit</button>
+    <button id="next">Next Question</button>
+
+    <p id="feedback"></p>
+    <a href="science.html" target="_blank"><button>Go science section</button></a>
+    <a href="https://www.youtube.com/watch?v=hTHQFDKC-SQ" target="_blank">
+        <button>📖 How to Ace Chemistry</button>
+    </a>
+</div>
+
+<script>
+    const questions = [
+        { topic: "Probability", question: "A coin is flipped twice. Probability of two heads?", answer: "1/4" },
+        { topic: "Solving Inequalities", question: "Solve: 3x - 6 > 9", answer: "x>5" },
+        { topic: "Calculating Space", question: "Area of rectangle 7cm x 6cm?", answer: "42" },
+        { topic: "Proportional Reasoning", question: "5 apples cost £10. How much for 8?", answer: "16" },
+        { topic: "Fractions, Decimals & Percentages", question: "Convert 0.6 to %", answer: "60%" },
+        { topic: "Arithmetic Progressions", question: "Next term: 4,7,10,?", answer: "13" },
+        { topic: "Angles", question: "Angles in a straight line add to?", answer: "180" },
+        { topic: "Standard Form", question: "Write 2,300,000 in standard form", answer: "2.3x10^6" },
+        { topic: "Algebraic Proficiency", question: "Simplify: 9a - 4a + a", answer: "6a" }
+    ];
+
+    let currentQuestion = 0;
+
+    const topicEl = document.getElementById("topic");
+    const questionEl = document.getElementById("question");
+    const answerEl = document.getElementById("answer");
+    const feedbackEl = document.getElementById("feedback");
+    const submitBtn = document.getElementById("submit");
+    const nextBtn = document.getElementById("next");
+
+    function loadQuestion() {
+        currentQuestion = Math.floor(Math.random() * questions.length);
+        topicEl.textContent = questions[currentQuestion].topic;
+        questionEl.textContent = questions[currentQuestion].question;
+        answerEl.value = "";
+        feedbackEl.textContent = "";
+    }
+
+    function checkAnswer() {
+        const userAnswer = answerEl.value.replace(/\s/g, "").toLowerCase();
+        const correctAnswer = questions[currentQuestion].answer.replace(/\s/g, "").toLowerCase();
+        feedbackEl.textContent = userAnswer === correctAnswer ? "✅ Correct!" : "❌ Incorrect";
+    }
+
+    submitBtn.addEventListener("click", checkAnswer);
+    nextBtn.addEventListener("click", loadQuestion);
+
+    loadQuestion(); // Load first question on page load
+</script>
+
+   </center>
+
+</body>
+</html>
